@@ -3,6 +3,8 @@
 Bracely is a web page for reading, checking and tidying JSON text. You paste some JSON in, and it
 tells you whether it is valid and lays it out so that you can read it.
 
+Open it at <https://bracely.davidconneely.com/>.
+
 You can paste in text that you would not want to put into an online tool, such as customer records,
 logs or access tokens. The text stays in the browser tab: it is not sent anywhere, and it is gone
 when you close the tab. There is nothing to install and no account.
@@ -99,7 +101,7 @@ On macOS, use `Option` in place of `Alt`.
 ## Privacy
 
 - The page's content security policy blocks requests to any address other than its own.
-- GitHub Pages logs the IP addresses of visitors, but does not receive the text.
+- GitHub Pages hosts the page. It logs the IP addresses of visitors, but does not receive the text.
 - The text is not stored. The indent, wrapping, copying and theme settings are kept in the browser's
   local storage.
 - Spelling and writing suggestions are turned off in the editor, because some browsers send text to
