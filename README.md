@@ -99,6 +99,7 @@ On macOS, use `Option` in place of `Alt`.
 ## Privacy
 
 - The page's content security policy blocks requests to any address other than its own.
+- GitHub Pages logs the IP addresses of visitors, but does not receive the text.
 - The text is not stored. The indent, wrapping, copying and theme settings are kept in the browser's
   local storage.
 - Spelling and writing suggestions are turned off in the editor, because some browsers send text to
