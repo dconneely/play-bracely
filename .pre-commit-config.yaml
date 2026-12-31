@@ -19,7 +19,8 @@ repos:
       - id: check-added-large-files
       - id: detect-private-key
 
-  # check-pii skips the licence's copyright line. Four hooks run by hand. Run the first three before
+  # check-pii skips the licence's copyright line and the README's link to the live page, which hold
+  # the owner's name. Four hooks run by hand. Run the first three before
   # publishing. check-links uses lychee, and external sites fail for reasons unrelated to a commit:
   # `prek run --stage manual check-pii-files --all-files`
   # `prek run --stage manual check-pii-history`
@@ -37,6 +38,8 @@ repos:
         args:
           - --skip-line
           - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+\.$'
+          - --skip-line
+          - 'README\.md:^Open it at <https://bracely\.[a-z]+\.com/>\.$'
       - <<: *check-pii
         id: check-pii-msg
       - <<: *check-pii
