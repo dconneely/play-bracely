@@ -1,0 +1,21 @@
+# UK English spelling. Add an exemption only for a word the checker gets wrong, such as a name set by
+# a web standard. Do not add a broad rule that would hide a real misspelling.
+[default]
+locale = "en-gb"
+extend-ignore-re = [
+  # Names set by CSS and HTTP
+  "color-scheme",
+  "currentColor",
+  "[Aa]uthorization:",
+  # A deliberate misspelling in the tests
+  "\\btruely\\b",
+]
+
+[files]
+extend-exclude = ["typos.toml"]
+
+[type.css.extend-words]
+# CSS property names and keywords
+color = "color"
+colors = "colors"
+center = "center"
