@@ -1,0 +1,10 @@
+# Environment files and local agent settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
