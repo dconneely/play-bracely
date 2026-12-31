@@ -1,0 +1,744 @@
+:root {
+  color-scheme: light dark;
+
+  /* The ground behind the work surface is dark in both themes. */
+  --ground-top: light-dark(#14626d, #0f2b31);
+  --ground: light-dark(#0a414a, #08161a);
+  --on-ground: #f1f8f7;
+  --idle: #ffb95e;
+  --lit-valid: #86e5b4;
+  --lit-error: #ff9d96;
+
+  --surface: light-dark(#fff, #122327);
+  --raised: light-dark(#f3f7f7, #182c31);
+  --line: light-dark(#d3dfdf, #2b444a);
+  --ink: light-dark(#13272b, #e2eded);
+  --muted: light-dark(#4d6368, #9bb2b6);
+  --accent: light-dark(#0b6470, #6fd0d8);
+  --on-accent: light-dark(#fff, #08262a);
+  --valid: light-dark(#146c45, #6bd6a2);
+  --error: light-dark(#b82532, #ff9090);
+  --selection: light-dark(#0b647033, #6fd0d840);
+
+  --key: light-dark(#0a5a86, #7cc7f2);
+  --string: light-dark(#3a6a16, #b3d68a);
+  --number: light-dark(#a1450a, #f5ab72);
+  --boolean: light-dark(#8b2572, #ea9fd2);
+  --null: light-dark(#8b2572, #ea9fd2);
+  --punctuation: light-dark(#5a7176, #8ea7ac);
+
+  --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono:
+    "Cascadia Code", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono",
+    monospace;
+  --pad: 14px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 18px clamp(10px, 2.5vw, 36px) 24px;
+  background: var(--ground) linear-gradient(var(--ground-top), var(--ground) 70%) no-repeat;
+  color: var(--ink);
+  font: 14px/1.45 var(--ui);
+}
+
+body.busy,
+body.busy * {
+  cursor: progress;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button,
+select {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  white-space: nowrap;
+  transition: background-color 120ms;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Lines the header up with the work surface, inside the braces. */
+  padding: 0 38px;
+  color: var(--on-ground);
+}
+
+h1 {
+  margin-right: auto;
+  font: 600 27px/1 var(--mono);
+  letter-spacing: -0.035em;
+}
+
+h1 span {
+  color: var(--idle);
+  font-weight: 400;
+}
+
+h1 span:first-child {
+  margin-right: 0.14em;
+}
+
+h1 span:last-child {
+  margin-left: 0.14em;
+}
+
+header button {
+  border-color: #ffffff38;
+  background: #ffffff14;
+  color: inherit;
+}
+
+header button:hover {
+  background: #ffffff2b;
+}
+
+header :focus-visible {
+  outline-color: var(--idle);
+}
+
+.privacy,
+.menu {
+  position: fixed;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 50px #0006;
+}
+
+.menu {
+  /* The script places it below its button. */
+  inset: 0 auto auto 0;
+  width: 300px;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.menu button {
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  gap: 0;
+  width: 100%;
+  padding: 8px 12px;
+}
+
+.menu button:hover:enabled {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.menu button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.menu small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.menu .field {
+  justify-content: space-between;
+  margin: 8px 0 0;
+  padding: 12px 4px 4px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.privacy {
+  inset: 68px 74px auto auto;
+  width: min(430px, calc(100vw - 24px));
+  max-height: calc(100dvh - 90px);
+  padding: 22px 24px;
+}
+
+.privacy h2 {
+  margin-bottom: 14px;
+  font: 600 19px/1.25 var(--display);
+}
+
+.privacy h3 {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.privacy p {
+  color: var(--muted);
+}
+
+.privacy button {
+  margin-top: 18px;
+}
+
+/* The braces around the work surface take the colour of the verdict. */
+
+.stage {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  --lit: var(--idle);
+}
+
+[data-state="valid"] .stage {
+  --lit: var(--lit-valid);
+}
+
+[data-state="invalid"] .stage {
+  --lit: var(--lit-error);
+}
+
+.brace {
+  display: grid;
+  grid-template-rows: 1fr 15px 15px 1fr;
+}
+
+.brace.right {
+  transform: scaleX(-1);
+}
+
+.brace i {
+  width: 16px;
+  border: 0 solid var(--lit);
+  transition: border-color 250ms;
+}
+
+.brace i:nth-child(1),
+.brace i:nth-child(4) {
+  margin-left: 12px;
+  border-left-width: 4px;
+}
+
+.brace i:nth-child(1) {
+  border-top-width: 4px;
+  border-top-left-radius: 16px;
+}
+
+.brace i:nth-child(2) {
+  margin-bottom: -2px;
+  border-right-width: 4px;
+  border-bottom-width: 4px;
+  border-bottom-right-radius: 16px;
+}
+
+.brace i:nth-child(3) {
+  margin-top: -2px;
+  border-top-width: 4px;
+  border-right-width: 4px;
+  border-top-right-radius: 16px;
+}
+
+.brace i:nth-child(4) {
+  border-bottom-width: 4px;
+  border-bottom-left-radius: 16px;
+}
+
+/* Work surface */
+
+main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px light-dark(transparent, var(--line)),
+    0 2px 6px #0003,
+    0 18px 44px #0000003d;
+}
+
+.toolbar,
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+main button:hover,
+select:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+main .primary,
+.privacy button {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+main .primary:hover,
+.privacy button:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+main .outlined,
+select {
+  border-color: var(--line);
+}
+
+main .link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+select {
+  padding: 0 6px;
+  background-color: var(--surface);
+}
+
+.field,
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.switch {
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+/* Editor: a transparent textarea over a coloured copy of its text. The two must lay text out
+   identically, so they share every property that affects layout. */
+
+.editor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editor.dropping {
+  outline: 3px dashed var(--accent);
+  outline-offset: -8px;
+}
+
+.gutter,
+.backdrop,
+textarea {
+  font: 14px/22px var(--mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  tab-size: 4;
+}
+
+.gutter {
+  position: relative;
+  width: calc(var(--digits, 2) * 1ch + 26px);
+  overflow: hidden;
+  background: var(--raised);
+  color: var(--muted);
+  user-select: none;
+}
+
+[data-state="empty"] .gutter {
+  display: none;
+}
+
+.gutter span {
+  position: absolute;
+  top: 0;
+  right: 12px;
+}
+
+.gutter .bad {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.layers {
+  /* Keeps its column while the gutter is hidden. */
+  grid-column: 2;
+  position: relative;
+  min-height: 0;
+}
+
+.backdrop,
+textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--pad);
+  border: 0;
+  overflow: auto scroll;
+  overflow-wrap: break-word;
+  white-space: pre;
+  text-align: left;
+}
+
+.wrapping .backdrop,
+.wrapping textarea {
+  white-space: pre-wrap;
+}
+
+.backdrop {
+  overflow-x: hidden;
+  /* The scrollbar only reserves the same width as the one on the textarea. */
+  scrollbar-color: transparent transparent;
+  pointer-events: none;
+}
+
+.rows {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+.probe {
+  position: absolute;
+  visibility: hidden;
+}
+
+textarea {
+  resize: none;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ink);
+  scrollbar-color: var(--line) transparent;
+}
+
+/* The caret shows the focus. */
+textarea:focus-visible {
+  outline: 0;
+}
+
+textarea::selection {
+  background: var(--selection);
+  color: transparent;
+}
+
+.key {
+  color: var(--key);
+}
+.string {
+  color: var(--string);
+}
+.number {
+  color: var(--number);
+}
+.boolean {
+  color: var(--boolean);
+}
+.null {
+  color: var(--null);
+}
+.punctuation {
+  color: var(--punctuation);
+}
+.invalid {
+  color: var(--error);
+}
+
+/* Text that is still being typed, or that is recognised but is not JSON, is not an error. */
+[data-state="pending"] .invalid {
+  color: inherit;
+}
+
+.error {
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  text-decoration: underline wavy var(--error);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+/* Shown while the editor is empty. Clicks pass through it to the textarea. */
+
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  padding: 0 16px;
+  z-index: 1;
+  color: var(--muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+body:not([data-state="empty"]) .welcome {
+  display: none;
+}
+
+.welcome h2 {
+  color: var(--ink);
+  font: 600 clamp(25px, 3.4vw, 36px) / 1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.welcome p {
+  max-width: 46ch;
+  margin: 12px 0 24px;
+  font-size: 16px;
+}
+
+.welcome .group {
+  justify-content: center;
+  gap: 10px;
+}
+
+.welcome button {
+  min-height: 42px;
+  padding: 0 20px;
+  pointer-events: auto;
+}
+
+.welcome dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 40px;
+}
+
+.welcome dl div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--raised);
+  font: 12px var(--mono);
+}
+
+/* Status */
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+  transition: background-color 250ms;
+}
+
+[data-state="valid"] .status {
+  background: color-mix(in srgb, var(--valid) 10%, var(--surface));
+}
+
+[data-state="invalid"] .status {
+  background: color-mix(in srgb, var(--error) 10%, var(--surface));
+}
+
+.status .group {
+  gap: 6px 18px;
+}
+
+.messages {
+  display: flex;
+  flex: 1 1 340px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.messages p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.messages p:empty {
+  display: none;
+}
+
+#verdict {
+  font-weight: 600;
+}
+
+.mark {
+  display: none;
+  stroke-width: 2;
+}
+
+[data-state="valid"] .mark.tick,
+[data-state="invalid"] .mark.cross {
+  display: block;
+}
+
+[data-state="valid"] :is(#verdict, .mark) {
+  color: var(--valid);
+}
+
+[data-state="invalid"] :is(#verdict, .mark) {
+  color: var(--error);
+}
+
+#notice,
+#measure {
+  color: var(--muted);
+}
+
+#measure {
+  font-variant-numeric: tabular-nums;
+}
+
+main #path {
+  display: block;
+  max-width: min(44ch, 70vw);
+  overflow: hidden;
+  color: var(--muted);
+  font: 13px/1.5 var(--mono);
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+main #path:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  body {
+    gap: 10px;
+    padding: 12px 5px;
+  }
+
+  header {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .privacy {
+    inset: 60px 12px auto auto;
+  }
+
+  .stage {
+    grid-template-columns: 13px minmax(0, 1fr) 13px;
+    gap: 4px;
+  }
+
+  .brace i {
+    width: 8px;
+  }
+
+  .brace i:nth-child(1),
+  .brace i:nth-child(4) {
+    margin-left: 4px;
+  }
+
+  .toolbar {
+    padding: 8px;
+  }
+
+  /* The icon alone stays visible. The label is still read out. */
+  .compact span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-height: 560px) {
+  .welcome dl {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* High-contrast themes override the transparent text, so the coloured copy would show twice. */
+@media (forced-colors: active) {
+  .backdrop {
+    display: none;
+  }
+}
