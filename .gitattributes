@@ -1,0 +1,29 @@
+# Line endings
+#
+# Normalise every text file to LF in the repository, and check it out as LF on every platform.
+
+* text=auto eol=lf
+
+# Files that require CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Files that must remain LF.
+*.sh text eol=lf
+*.bash text eol=lf
+*.ps1 text eol=lf
+Makefile text eol=lf
+*.mk text eol=lf
+
+# Diff drivers.
+*.md text eol=lf diff=markdown
+*.rs diff=rust
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+*.icns binary
+*.ico binary
+*.zip binary
