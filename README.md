@@ -1,56 +1,100 @@
 # Bracely
 
-Bracely is a web page that validates, formats, minimises and sorts JSON. The work is done in the
-browser, and there is no server, build step or third-party code.
+Bracely is a web page for reading, checking and tidying JSON text. You paste some JSON in, and it
+tells you whether it is valid and lays it out so that you can read it.
 
-## Run it
+You can paste in text that you would not want to put into an online tool, such as customer records,
+logs or access tokens. The text stays in the browser tab: it is not sent anywhere, and it is gone
+when you close the tab. There is nothing to install and no account.
 
-Open `index.html` in a browser. It works from disk (`file://`) and from any static web host. To host
-it, copy `index.html`, `icon.svg`, `css` and `js`.
+## What you see
 
-It needs a browser version from 2024 or later. It has been tested in Edge and Firefox on Windows.
+There's a large text area with a few buttons above it and a status line below. You provide text by
+typing, pasting, dropping a file or opening one. Results appear in the same text area, and **Undo**
+brings back what was there before.
 
-## Use it
+The large braces around the text area show the state of the JSON: green when it is valid and red
+when it has an error. The status line says the same in words.
 
-Paste, type or drop JSON into the editor, or open a file. Files must be UTF-8.
+## What you can do
 
-| Action    | Shortcut      | Result                                                           |
-| --------- | ------------- | ---------------------------------------------------------------- |
-| Format    | `Alt+Shift+F` | One item per line, indented with 2 spaces, 4 spaces or tabs      |
-| Minimise  | `Alt+Shift+M` | No spaces or line breaks between items                           |
-| Sort keys | `Alt+Shift+S` | Keys of every object in Unicode code point order, `Z` before `a` |
+- **Find out what is wrong**
+
+  Bracely checks the JSON as you type or paste. If there is an error, it explains the problem in
+  plain words, such as a trailing comma or a missing quote, underlines the place, and takes you
+  there when you click.
+
+- **Make it readable, or make it small**
+
+  - **Format** puts each item on its own line, indented to show the structure, with colours for the
+    different kinds of value.
+  - **Minimise** removes the spaces and line breaks, to make the JSON as short as possible.
+  - **Sort keys** puts the names in each object in order, which makes two versions easier to
+    compare.
+
+  The result is also copied, ready to paste elsewhere. You can turn that off. Your values are not
+  altered: long numbers and decimals such as `1.00` stay exactly as they were.
+
+- **Share the structure without the data**
+
+  **Redact values** replaces every piece of text, number and true or false value with a placeholder.
+  You can then show someone the shape of the data, for example in a bug report. The names of the
+  fields stay, so check that they are safe to share.
+
+- **Find your place**
+
+  Click anywhere in the JSON to see the path to that value, such as `$.items[1].price`. Click the
+  path to copy it for use in code or a query.
+
+- **Move JSON in and out of strings**
+
+  Logs and other programs often store JSON inside a string, full of backslashes. Bracely recognises
+  this and offers **Unescape** to recover the original. **Copy as string** does the reverse.
+
+- **Look inside a token**
+
+  Paste a JSON Web Token, which many websites use to identify a signed-in user, and Bracely offers
+  to decode it. You see its contents and when it expires. Bracely does not check the signature, so
+  it cannot tell you whether the token is genuine, and it says so.
+
+## How it stays out of the way
+
+The everyday actions are on the toolbar, and the rest are in the **More** menu. **Unescape** and
+**Decode** are offered in the status line only when your text calls for them. Bracely changes your
+text only when you choose an action.
+
+It remembers your choice of indent, line wrapping, automatic copying and light or dark theme, but
+never your text.
+
+## Details
+
+| Action    | Shortcut      |
+| --------- | ------------- |
+| Format    | `Alt+Shift+F` |
+| Minimise  | `Alt+Shift+M` |
+| Sort keys | `Alt+Shift+S` |
 
 On macOS, use `Option` in place of `Alt`.
 
-- These actions copy their result to the clipboard unless **Copy results** is off. Invalid JSON
-  leaves the text and the clipboard unchanged, and moves the caret to the error.
-- Numbers and strings are kept exactly as written, such as `1.00` and `9007199254740993`.
-- **Sort keys** keeps the order of arrays and of duplicate keys. The result is minimised if the text
-  is an unchanged **Minimise** result, and formatted otherwise.
+- Bracely needs a browser version from 2024 or later. It has been tested in Edge and Firefox on
+  Windows.
+- Files must be UTF-8.
 - Validation follows RFC 8259, so comments and trailing commas are errors. Nesting is limited to 512
   levels.
+- If the JSON is invalid, these three actions leave the text and the clipboard unchanged, and move
+  the caret to the error.
+- The indent is 2 spaces, 4 spaces or tabs, and is set in the **More** menu.
+- **Sort keys** uses Unicode code point order, which puts `Z` before `a`. It keeps the order of
+  arrays and of duplicate keys. The result is minimised if the text is an unchanged **Minimise**
+  result, and formatted otherwise.
+- **Redact values** uses `"redacted"`, `0` and `false` as placeholders. It keeps `null` and the
+  number of items in each array, as well as the key names.
+- **Redact values**, **Unescape** and **Decode** do not copy their results.
+- Encrypted tokens are not supported.
 - Texts of more than 20,000 lines are not wrapped, and lines of more than 100,000 characters are not
   coloured.
 - Large texts are slow, because the browser's text area is slow to lay them out. In Edge, formatting
   1 MB of minimised JSON took about 3 to 5 seconds, and 10 MB took about 45 seconds.
-
-When the caret is inside a property or value, the status line shows its path, such as
-`$.items[1].price`. Select the path to copy it.
-
-The **More** menu has the indent setting and these actions. The status line also offers **Unescape**
-or **Decode** when the text calls for it.
-
-| Action             | Result                                                                          |
-| ------------------ | ------------------------------------------------------------------------------- |
-| **Copy as string** | Copies the text as an escaped JSON string, and leaves the editor unchanged      |
-| **Redact values**  | Replaces every string, number and boolean with `"redacted"`, `0` or `false`     |
-| **Unescape**       | Replaces a string that contains JSON with that JSON                             |
-| **Decode token**   | Replaces a JSON Web Token with its header and payload, and describes its expiry |
-
-- **Redact values** keeps key names, `null`, and the number of items in each array. Check that these
-  are safe to share.
-- **Decode token** does not check the signature, so it does not show that a token is genuine.
-  Encrypted tokens are not supported.
 
 ## Privacy
 
@@ -63,6 +107,9 @@ or **Decode** when the text calls for it.
 - A browser extension that is allowed on the page can read the text.
 
 ## Development
+
+Bracely is static files, with no build step or third-party code. To run a local copy, open
+`index.html`.
 
 - `js/json.js` validates, prints and tokenises JSON, and does not use the page.
 - `js/token.js` reads JSON Web Tokens, and does not use the page.
