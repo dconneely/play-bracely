@@ -1,5 +1,5 @@
 # Run by prek. `prek install` sets up the pre-commit and commit-msg hooks; default_stages keeps the
-# rest out of commit-msg. Gitleaks, lychee and Node.js need to be on PATH.
+# rest out of commit-msg. Gitleaks, actionlint, lychee and Node.js need to be on PATH.
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
 
@@ -46,6 +46,7 @@ repos:
       - id: check-links
       - id: gitleaks
       - id: gitleaks-history
+      - id: actionlint
 
   # UK English spelling. Settings and narrow exemptions are in typos.toml.
   - repo: https://github.com/crate-ci/typos
