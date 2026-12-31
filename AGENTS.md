@@ -28,8 +28,9 @@ makes the same privacy statements, so change both together.
 
 - `node --test` covers only `js/json.js` and `js/token.js`, which must not use the page. Check any
   other change in a browser, in both themes.
-- `prek run --all-files` runs the hooks. The workflow runs only the tests, so run the hooks on a
-  Dependabot branch before merging it.
+- `prek run --all-files` runs the hooks. `.github/workflows/ci.yml` runs them on pull requests and
+  on `main`, except `check-pii`, `gitleaks` and `actionlint`. It scans the history with Gitleaks
+  instead. Run `actionlint` locally before merging a change to a workflow.
 - Do not merge an update of the `typos` hook to a tag with a package name in it, such as
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
 
