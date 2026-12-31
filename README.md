@@ -126,3 +126,9 @@ The scripts are classic scripts rather than modules, because browsers do not loa
 ```sh
 node --test
 ```
+
+[CHANGELOG.md](CHANGELOG.md) lists what has changed.
+
+## Licence
+
+[MIT](LICENCE).
