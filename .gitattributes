@@ -8,22 +8,15 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 
-# Files that must remain LF.
-*.sh text eol=lf
-*.bash text eol=lf
-*.ps1 text eol=lf
-Makefile text eol=lf
-*.mk text eol=lf
-
-# Diff drivers.
+# Show the enclosing heading in diff hunk headers.
 *.md text eol=lf diff=markdown
-*.rs diff=rust
 
 # Binary files.
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.webp binary
 *.gif binary
-*.pdf binary
-*.icns binary
 *.ico binary
-*.zip binary
+*.pdf binary
+*.woff2 binary

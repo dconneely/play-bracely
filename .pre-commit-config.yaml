@@ -12,11 +12,14 @@ repos:
       - id: mixed-line-ending
         args: [--fix=no]
       - id: check-yaml
+      - id: check-json
       - id: check-toml
       - id: check-merge-conflict
       # Windows and macOS checkouts are case-insensitive
       - id: check-case-conflict
       - id: check-added-large-files
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
       - id: detect-private-key
 
   # check-pii skips the licence's copyright line and the README's link to the live page, which hold
