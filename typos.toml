@@ -3,9 +3,11 @@
 [default]
 locale = "en-gb"
 extend-ignore-re = [
-  # Names set by CSS and HTTP
+  # Names set by CSS, HTTP and Playwright
   "color-scheme",
   "currentColor",
+  "\\bbackgroundColor\\b",
+  "\\bcolorScheme\\b",
   "[Aa]uthorization:",
   # A deliberate misspelling in the tests
   "\\btruely\\b",

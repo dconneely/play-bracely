@@ -9,7 +9,8 @@ makes the same privacy statements, so change both together.
 - **Never send or store the user's text.** People paste confidential data. Do not loosen the content
   security policy in `index.html`, or add analytics, remote fonts or any other request. Only the
   settings go into `localStorage`.
-- **Add no build step and no third-party code.** The files in the repository are the files that run.
+- **Add no build step and no third-party code to the page.** The files in the repository are the
+  files that run. `playwright-core` is only for the browser tests, and the page must never load it.
 - **Keep `index.html` working from `file://`.** Use classic scripts, because browsers do not load
   modules from there, and relative paths.
 - **Never pass the user's JSON through `JSON.parse` and back.** That changes values such as `1.00`
@@ -26,11 +27,16 @@ makes the same privacy statements, so change both together.
 
 ## Checks
 
-- `node --test` covers only `js/json.js` and `js/token.js`, which must not use the page. Check any
-  other change in a browser, in both themes.
+- `node --test` covers only `js/json.js` and `js/token.js`, which must not use the page. It needs no
+  packages, because the deployment runs it without installing any.
+- `npm run test:browser` covers `js/app.js` and `js/editor.js` in Edge or Chrome, after
+  `npm ci --ignore-scripts`. Name its files `*.spec.cjs`, which `node --test` does not pick up. Keep
+  the tests off the real clipboard. They do not judge appearance, so also look at a visible change
+  in a browser, in both themes.
 - `prek run --all-files` runs the hooks. `.github/workflows/ci.yml` runs them on pull requests and
   on `main`, except `check-pii`, `gitleaks` and `actionlint`. It scans the history with Gitleaks
-  instead. Run `actionlint` locally before merging a change to a workflow.
+  instead, and runs the browser tests in a separate job. Run `actionlint` locally before merging a
+  change to a workflow.
 - Do not merge an update of the `typos` hook to a tag with a package name in it, such as
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
 
