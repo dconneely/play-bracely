@@ -35,16 +35,16 @@ makes the same privacy statements, so change both together.
   in a browser, in both themes.
 - `prek run --all-files` runs the hooks. `.github/workflows/ci.yml` runs them on pull requests and
   on `main`, except `check-pii`, `gitleaks` and `actionlint`. It scans the history with Gitleaks
-  instead, and runs the browser tests in a separate job. Run `actionlint` locally before merging a
-  change to a workflow.
+  instead. It also runs the browser tests, except on `main`, where `pages.yml` runs them. Run
+  `actionlint` locally before merging a change to a workflow.
 - Do not merge an update of the `typos` hook to a tag with a package name in it, such as
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
 
 ## Deployment
 
-A push to `main` publishes the site. `.github/workflows/pages.yml` copies only the files it names:
-`index.html`, `icon.svg`, `css/*.css` and `js/*.js`. Add a new kind of file there, and never publish
-the whole repository.
+A push to `main` publishes the site if the engine and browser tests pass.
+`.github/workflows/pages.yml` copies only the files it names: `index.html`, `icon.svg`, `css/*.css`
+and `js/*.js`. Add a new kind of file there, and never publish the whole repository.
 
 ## Documentation
 
