@@ -112,7 +112,8 @@ On macOS, use `Option` in place of `Alt`.
 ## Development
 
 Bracely is static files, with no build step or third-party code. To run a local copy, open
-`index.html`.
+`index.html`. Only the browser tests need a package, `playwright-core`, which is not published with
+the page.
 
 - `js/json.js` validates, prints and tokenises JSON, and does not use the page.
 - `js/token.js` reads JSON Web Tokens, and does not use the page.
@@ -125,6 +126,15 @@ The scripts are classic scripts rather than modules, because browsers do not loa
 
 ```sh
 node --test
+```
+
+The tests in `tests/browser/` open the page in an installed Microsoft Edge or Google Chrome, without
+a window, and check `js/app.js`, `js/editor.js` and the layout. They do not use your clipboard. Set
+`BROWSER_CHANNEL` to `msedge` or `chrome` to choose the browser.
+
+```sh
+npm ci --ignore-scripts
+npm run test:browser
 ```
 
 [CHANGELOG.md](CHANGELOG.md) lists what has changed.

@@ -1,0 +1,15 @@
+{
+  "name": "play-bracely",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private JSON tool in one static page. Node.js is needed only for the tests.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test && npm run test:browser",
+    "test:engines": "node --test",
+    "test:browser": "node --test \"tests/browser/*.spec.cjs\""
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
