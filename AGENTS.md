@@ -28,23 +28,23 @@ makes the same privacy statements, so change both together.
 ## Checks
 
 - `node --test` covers only `js/json.js` and `js/token.js`, which must not use the page. It needs no
-  packages, because the deployment runs it without installing any.
+  packages, because the commit hook runs it in CI without installing any.
 - `npm run test:browser` covers `js/app.js` and `js/editor.js` in Edge or Chrome, after
   `npm ci --ignore-scripts`. Name its files `*.spec.cjs`, which `node --test` does not pick up. Keep
   the tests off the real clipboard. They do not judge appearance, so also look at a visible change
   in a browser, in both themes.
 - `prek run --all-files` runs the hooks. `.github/workflows/ci.yml` runs them on pull requests and
   on `main`, except `check-pii`, `gitleaks` and `actionlint`. It scans the history with Gitleaks
-  instead. It also runs the browser tests, except on `main`, where `pages.yml` runs them. Run
-  `actionlint` locally before merging a change to a workflow.
+  instead. It also runs the browser tests. Run `actionlint` locally before merging a change to a
+  workflow.
 - Do not merge an update of the `typos` hook to a tag with a package name in it, such as
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
 
 ## Deployment
 
-A push to `main` publishes the site if the engine and browser tests pass.
-`.github/workflows/pages.yml` copies only the files it names: `index.html`, `icon.svg`, `css/*.css`
-and `js/*.js`. Add a new kind of file there, and never publish the whole repository.
+A push to `main` runs `.github/workflows/pages.yml`. It calls `ci.yml`, and publishes the site only
+if every check there passes. It copies only the files it names: `index.html`, `icon.svg`,
+`css/*.css` and `js/*.js`. Add a new kind of file there, and never publish the whole repository.
 
 ## Documentation
 
