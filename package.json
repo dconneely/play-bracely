@@ -1,5 +1,5 @@
 {
-  "name": "play-bracely",
+  "name": "bracely",
   "version": "1.0.0",
   "private": true,
   "description": "Private JSON tool in one static page. Node.js is needed only for the tests.",
